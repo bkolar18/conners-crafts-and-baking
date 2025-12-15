@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Baking | Conner's Crafts & Baking</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Optional: Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Nunito:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --olive: #7a8350;
+      --olive-dark: #555b37;
+      --beige-bg: #f7f1e6;
+      --beige-card: #fdf8f0;
+      --text-main: #2f2b26;
+      --text-muted: #7a7469;
+      --border-soft: #e1d7c7;
+      --accent: #c49f7a;
+      --radius-lg: 18px;
+      --shadow-soft: 0 14px 40px rgba(40, 34, 22, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Nunito", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--beige-bg);
+      color: var(--text-main);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .page { min-height: 100vh; display: flex; flex-direction: column; }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      backdrop-filter: blur(16px);
+      background: rgba(247, 241, 230, 0.88);
+      border-bottom: 1px solid rgba(208, 191, 162, 0.6);
+    }
+
+    .nav {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 18px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      font-family: "Playfair Display", serif;
+      font-size: 1.25rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--olive-dark);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 18px;
+      font-size: 0.95rem;
+      color: var(--text-muted);
+    }
+
+    .nav-links a {
+      padding-bottom: 2px;
+      border-bottom: 1px solid transparent;
+    }
+
+    .nav-links a:hover {
+      border-bottom: 1px solid var(--olive);
+      text-decoration: none;
+      color: var(--olive-dark);
+    }
+
+    main { flex: 1; }
+
+    .wrapper {
+      max-width: 1040px;
+      margin: 30px auto 40px;
+      padding: 0 20px;
+    }
+
+    .page-label {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    h1 {
+      font-family: "Playfair Display", serif;
+      font-size: clamp(2rem, 3vw, 2.4rem);
+      color: var(--olive-dark);
+      margin-bottom: 8px;
+    }
+
+    .intro {
+      max-width: 34rem;
+      font-size: 0.98rem;
+      color: var(--text-main);
+      margin-bottom: 22px;
+    }
+
+    .note {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 26px;
+    }
+
+    .grid {
+      display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2.5fr);
+  gap: 24px;
+  align-items: center;   /* NEW: centers image vertically */
+}
+
+    .grid-reverse {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+    }
+
+    .section-heading {
+      font-family: "Playfair Display", serif;
+      font-size: 1.3rem;
+      color: var(--olive-dark);
+      margin-bottom: 6px;
+    }
+
+    .text-block p {
+      font-size: 0.95rem;
+      color: var(--text-main);
+      margin-bottom: 8px;
+    }
+
+    .text-block ul {
+      list-style: none;
+      font-size: 0.93rem;
+      color: var(--text-muted);
+      padding-left: 0;
+    }
+
+    .text-block ul li {
+      margin-bottom: 4px;
+    }
+
+    .text-block ul li::before {
+      content: "•";
+      color: var(--accent);
+      margin-right: 6px;
+    }
+
+    .placeholder-photo {
+      border-radius: 16px;
+      border: 1px dashed rgba(122, 116, 105, 0.45);
+      background: rgba(253, 248, 240, 0.85);
+      padding: 18px;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      min-height: 130px;
+    }
+
+    .placeholder-photo strong {
+      display: block;
+      color: var(--text-main);
+      margin-bottom: 4px;
+    }
+
+    .placeholder-photo img {
+      width: 100%;
+      display: block;
+      border-radius: 12px;
+      margin-bottom: 8px;
+    }
+
+    .grid > img {
+      width: 100%;
+      max-width: 100%;
+      height: 240px;
+      display: block;
+      border-radius: 12px;
+      object-fit: cover;
+    }
+
+    .grid {
+      margin-bottom: 40px;
+    }
+
+    .card {
+      background: var(--beige-card);
+      border-radius: 18px;
+      border: 1px solid var(--border-soft);
+      padding: 18px 18px 14px;
+      box-shadow: 0 12px 32px rgba(44, 35, 22, 0.07);
+      margin-top: 8px;
+    }
+
+    .card h2 {
+      font-family: "Playfair Display", serif;
+      font-size: 1.2rem;
+      color: var(--olive-dark);
+      margin-bottom: 8px;
+    }
+
+    .card p {
+      font-size: 0.93rem;
+      color: var(--text-main);
+      margin-bottom: 6px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: background 0.18s ease, transform 0.12s ease, box-shadow 0.18s ease, border 0.18s ease;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: var(--olive);
+      color: #fdfaf5;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .btn-primary:hover {
+      background: var(--olive-dark);
+      transform: translateY(-1px);
+      box-shadow: 0 18px 40px rgba(40, 38, 23, 0.16);
+      text-decoration: none;
+    }
+
+    .email-link {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-top: 10px;
+    }
+
+    footer {
+      border-top: 1px solid rgba(208, 191, 162, 0.7);
+      padding: 16px 20px 20px;
+      margin-top: 12px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .footer-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 768px) {
+      .grid, .grid-reverse {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .nav { padding-inline: 16px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <nav class="nav">
+        <div class="brand">Conner's Crafts &amp; Baking</div>
+        <div class="nav-links">
+          <a href="index.html">Home</a>
+          <a href="crafts.html">Crafts</a>
+          <a href="baking.html">Baking</a>
+          <a href="index.html#email">Order</a>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <div class="wrapper">
+        <div class="page-label">Baking</div>
+        <h1>Sourdough &amp; bread-based bakes</h1>
+        <p class="intro">
+          Slow-fermented sourdough and small-batch bakes, made for friends, family, and cosy gatherings.
+          Everything is baked to order — just email me with what you’d like and when you need it.
+        </p>
+        <p class="note">
+          <strong>Local pickup only.</strong> No shipping at the moment. Use the email button at the bottom of the page to request a quote.
+        </p>
+
+        <section class="grid">
+          <div class="text-block">
+            <h2 class="section-heading">Sourdough loaves</h2>
+            <p>Crusty on the outside, soft on the inside, with that classic sourdough tang.</p>
+            <ul>
+              <li>Classic country sourdough</li>
+              <li>Seeded or multigrain variations</li>
+              <li>Flavoured loaves by request (e.g. rosemary, garlic)</li>
+            </ul>
+            <p>Perfect for everyday slicing, dinner parties, or gifting to a bread-loving friend.</p>
+          </div>
+          <img src="images/sourdough-loaf.jpg" alt="Person holding a rustic sourdough loaf on a wooden board.">
+        </section>
+
+        <section class="grid grid-reverse">
+          <img src="images/bagels-pretzels.jpg" alt="Assorted bagels and soft pretzels on a tray.">
+          <div class="text-block">
+            <h2 class="section-heading">Bagels &amp; pretzels</h2>
+            <p>Chewy, golden, and perfect for sharing.</p>
+            <ul>
+              <li>Bagels in classic flavours (e.g. plain, everything, sesame)</li>
+              <li>Soft pretzels with optional salt or seeds</li>
+            </ul>
+            <p>Great for brunch, game days, or snack tables — you can mix and match flavours in a single order.</p>
+          </div>
+        </section>
+
+        <section class="grid">
+          <div class="text-block">
+            <h2 class="section-heading">Focaccia</h2>
+            <p>Olive-oil rich focaccia with toppings that can be simple or decorated like a little garden.</p>
+            <ul>
+              <li>Classic sea salt &amp; rosemary</li>
+              <li>Veggie and herb toppings by request</li>
+            </ul>
+            <p>Ideal as a side for dinners or sliced up as party squares.</p>
+          </div>
+          <img src="images/focaccia-pan.jpg" alt="Focaccia bread dimpled with olive oil, herbs and vegetables.">
+        </section>
+
+        <section class="grid grid-reverse">
+          <img src="images/muffins-donuts.jpg" alt="Assorted muffins and donuts on a linen-lined plate.">
+          <div class="text-block">
+            <h2 class="section-heading">Muffins &amp; donuts</h2>
+            <p>Sweet bakes to round out brunch or add something special to a casual get-together.</p>
+            <ul>
+              <li>Muffins in rotating flavours (e.g. fruit, chocolate)</li>
+              <li>Donuts (style and flavours discussed per order)</li>
+            </ul>
+            <p>Let me know the vibe of your gathering and I can suggest flavours that fit.</p>
+          </div>
+        </section>
+
+        <section>
+          <div class="card">
+            <h2>How to order bakes</h2>
+            <p>
+              All baking is done in small batches for local pickup only.
+              To check availability and get a quote, send an email with:
+            </p>
+            <ul style="list-style:none; padding-left:0; font-size:0.9rem; color:var(--text-muted); margin-bottom: 10px;">
+              <li>• What you’d like to order (loaves, bagels, pretzels, focaccia, muffins, donuts)</li>
+              <li>• Rough quantity or how many people you’re feeding</li>
+              <li>• Your ideal pickup date</li>
+            </ul>
+
+            <a class="btn btn-primary" href="mailto:connerlyn21397@aol.com?subject=Baking%20order%20-%20Conner%27s%20Crafts%20%26%20Baking&body=Hi%20Conner%2C%0A%0AI%27d%20love%20to%20order%20some%20bakes.%0A%0AWhat%20I%27m%20thinking%20of%3A%20%0AQuantity%20or%20number%20of%20people%3A%20%0AIdeal%20pickup%20date%3A%20%0A%0AThank%20you!">
+              Email me about baking
+            </a>
+
+            <p class="email-link">
+              Or email directly: <a href="mailto:connerlyn21397@aol.com">connerlyn21397@aol.com</a> — all pricing is “message me for a quote”.
+            </p>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer>
+      <div class="footer-inner">
+        <span>© <span id="year"></span> Conner's Crafts &amp; Baking</span>
+        <span>Small-batch baking, local pickup only.</span>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>

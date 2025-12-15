@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Conner's Crafts & Baking</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Optional: Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Nunito:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --olive: #7a8350;
+      --olive-dark: #555b37;
+      --beige-bg: #f7f1e6;
+      --beige-card: #fdf8f0;
+      --text-main: #2f2b26;
+      --text-muted: #7a7469;
+      --border-soft: #e1d7c7;
+      --accent: #c49f7a;
+      --crimson: #8b1f2b;
+      --radius-lg: 18px;
+      --shadow-soft: 0 14px 40px rgba(40, 34, 22, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Nunito", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--beige-bg);
+      color: var(--text-main);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .page {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      backdrop-filter: blur(16px);
+      background: rgba(247, 241, 230, 0.88);
+      border-bottom: 1px solid rgba(208, 191, 162, 0.6);
+    }
+
+    .nav {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 18px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      font-family: "Playfair Display", serif;
+      font-size: 1.25rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--olive-dark);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 18px;
+      font-size: 0.95rem;
+      color: var(--text-muted);
+    }
+
+    .nav-links a {
+      padding-bottom: 2px;
+      border-bottom: 1px solid transparent;
+    }
+
+    .nav-links a:hover {
+      border-bottom: 1px solid var(--crimson);
+      text-decoration: none;
+      color: var(--olive-dark);
+    }
+
+    main {
+      flex: 1;
+    }
+
+    .hero {
+      max-width: 1040px;
+      margin: 40px auto 32px;
+      padding: 30px 20px 8px;
+      display: grid;
+      grid-template-columns: minmax(0, 3fr) minmax(0, 2.5fr);
+      gap: 40px;
+      align-items: center;
+    }
+
+    .hero-text h1 {
+      font-family: "Playfair Display", serif;
+      font-size: clamp(2.4rem, 4vw, 3.1rem);
+      line-height: 1.1;
+      margin-bottom: 10px;
+      color: var(--olive-dark);
+    }
+
+    .hero-text h2 {
+      font-size: 1.1rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    .hero-text p {
+      font-size: 1rem;
+      color: var(--text-main);
+      max-width: 30rem;
+      margin-bottom: 18px;
+    }
+
+    .hero-list {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      margin-bottom: 22px;
+    }
+
+    .hero-list span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-right: 12px;
+      margin-bottom: 6px;
+    }
+
+    .hero-list span::before {
+      content: "✶";
+      font-size: 0.8rem;
+      color: var(--crimson);
+      margin-right: 2px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.95rem;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: background 0.18s ease, transform 0.12s ease, box-shadow 0.18s ease, border 0.18s ease;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--olive) 0%, var(--crimson) 100%);
+      color: #fdfaf5;
+      box-shadow: var(--shadow-soft);
+    }
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 18px 40px rgba(40, 20, 23, 0.25);
+      text-decoration: none;
+    }
+
+    .btn-ghost {
+      border-color: var(--border-soft);
+      background: rgba(253, 248, 240, 0.85);
+      color: var(--text-main);
+    }
+    .btn-ghost:hover {
+      border-color: var(--crimson);
+      background: #fdf8f0;
+      text-decoration: none;
+    }
+
+    .hero-note {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .hero-image {
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-soft);
+      padding: 0;
+      box-shadow: var(--shadow-soft);
+      overflow: hidden;
+    }
+
+    .placeholder-photo {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+    }
+
+    .photo-img {
+      width: 100%;
+      height: 100%;
+      max-height: 260px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .photo-img.round {
+      border-radius: 18px;
+    }
+
+    .photo-img.square {
+      border-radius: 0;
+    }
+
+    .hero-tags {
+      margin-top: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 0.8rem;
+    }
+
+    .hero-tag-pill {
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(139, 31, 43, 0.35);
+      background: rgba(247, 241, 230, 0.9);
+      color: var(--text-muted);
+    }
+
+    .section {
+      max-width: 1040px;
+      margin: 0 auto 40px;
+      padding: 0 20px;
+    }
+
+    .section-header {
+      margin-bottom: 18px;
+    }
+
+    .section-label {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .section-title {
+      font-family: "Playfair Display", serif;
+      font-size: 1.5rem;
+      color: var(--olive-dark);
+    }
+
+    .card-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 22px;
+    }
+
+    .card {
+      background: var(--beige-card);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-soft);
+      padding: 18px 18px 16px;
+      box-shadow: 0 10px 30px rgba(44, 35, 22, 0.06);
+    }
+
+    .card h3 {
+      font-family: "Playfair Display", serif;
+      font-size: 1.1rem;
+      margin-bottom: 8px;
+      color: var(--olive-dark);
+    }
+
+    .card p {
+      font-size: 0.93rem;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .card ul {
+      list-style: none;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .card ul li::before {
+      content: "•";
+      color: var(--crimson);
+      margin-right: 6px;
+    }
+
+    .email-section {
+      margin-top: 10px;
+      display: grid;
+      grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+      gap: 22px;
+      align-items: flex-start;
+    }
+
+    .email-note {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-top: 6px;
+    }
+
+    form {
+      display: grid;
+      gap: 10px;
+      font-size: 0.9rem;
+    }
+
+    label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 2px;
+      color: var(--text-main);
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 7px 9px;
+      border-radius: 10px;
+      border: 1px solid var(--border-soft);
+      font: inherit;
+      background: #fdfaf5;
+    }
+
+    textarea { min-height: 80px; resize: vertical; }
+
+    input:focus, textarea:focus {
+      outline: none;
+      border-color: var(--crimson);
+      box-shadow: 0 0 0 1px rgba(139, 31, 43, 0.16);
+    }
+
+    footer {
+      border-top: 1px solid rgba(208, 191, 162, 0.7);
+      padding: 16px 20px 20px;
+      margin-top: 20px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .footer-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 768px) {
+      .hero {
+        grid-template-columns: minmax(0, 1fr);
+        margin-top: 26px;
+      }
+      .hero-image { order: -1; }
+      .email-section { grid-template-columns: minmax(0, 1fr); }
+      .nav { padding-inline: 16px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <nav class="nav">
+        <div class="brand">Conner's Crafts &amp; Baking</div>
+        <div class="nav-links">
+          <a href="index.html">Home</a>
+          <a href="crafts.html">Crafts</a>
+          <a href="baking.html">Baking</a>
+          <a href="#email">Order</a>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-text">
+          <h2>Custom pieces for friends &amp; cozy homes</h2>
+          <h1>Conner's Crafts &amp; Baking</h1>
+          <p>
+            Made-to-order crochet, embroidery, and sourdough bakes for the people you love.
+            Every item is created by hand after you reach out to me—nothing mass-produced, ever.
+          </p>
+
+          <div class="hero-list">
+            <span>Crochet blankets, hats &amp; scarves</span>
+            <span>Custom embroidery on clothing &amp; accessories</span>
+            <span>Sourdough loaves, bagels, pretzels &amp; more</span>
+          </div>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="crafts.html">Explore crafts</a>
+            <a class="btn btn-primary" href="baking.html">Explore baking</a>
+            <a class="btn btn-ghost" href="#email">Sign up to order</a>
+          </div>
+
+          <p class="hero-note">
+            Made for fun &amp; friends — message me with your idea and I’ll let you know pricing and timing.
+          </p>
+        </div>
+
+        <div class="hero-image">
+          <img class="photo-img round" src="images/hero-crafts-bread.jpg" alt="Crocheted blanket and fresh sourdough on a cozy table.">
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-header">
+          <div class="section-label">Offerings</div>
+          <h2 class="section-title">What you can order</h2>
+        </div>
+
+        <div class="card-row">
+          <article class="card">
+            <h3>Handmade Crafts</h3>
+            <p>Soft, cozy, and custom to you — each piece is sewn, embroidered, or crocheted after you get in touch.</p>
+            <ul>
+              <li>Crochet blankets, hats, scarves &amp; accessories</li>
+              <li>Custom embroidery on shirts, jackets, pants &amp; more</li>
+              <li>Pet bandanas &amp; golf head covers</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <h3>Small-batch Baking</h3>
+            <p>Slow-fermented sourdough and bakes, made for local pickup and shared tables.</p>
+            <ul>
+              <li>Sourdough loaves (classic &amp; flavored)</li>
+              <li>Bagels, pretzels &amp; focaccia</li>
+              <li>Muffins &amp; donuts (baked treats)</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <h3>Made-to-order only</h3>
+            <p>I don’t keep ready-made stock — each craft or bake is created just for your order.</p>
+            <ul>
+              <li>Message me with what you’d like &amp; your timing</li>
+              <li>Receive a quote and pickup details by email</li>
+              <li>Perfect for gifts, gatherings &amp; everyday coziness</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <section id="email" class="section">
+        <div class="section-header">
+          <div class="section-label">Sign up to order</div>
+          <h2 class="section-title">Email form for custom orders</h2>
+        </div>
+
+        <div class="card email-section">
+          <div>
+            <p>
+              To order crafts or bakes, fill out this email form. Your email client will open with the details filled in,
+              addressed to <strong>connerlyn21397@aol.com</strong>. I’ll reply with a quote and pickup details.
+            </p>
+            <p class="email-note">
+              No prices are listed on the site — everything is <strong>“message me for a quote”</strong>
+              based on the project and ingredients.
+            </p>
+
+            <p class="email-note">
+              Prefer to email directly? Use:
+              <a href="mailto:connerlyn21397@aol.com?subject=Custom%20order%20-%20Conner%27s%20Crafts%20%26%20Baking">connerlyn21397@aol.com</a>
+            </p>
+          </div>
+
+          <form action="mailto:connerlyn21397@aol.com" method="post" enctype="text/plain">
+            <div>
+              <label for="name">Your name</label>
+              <input id="name" name="Name" type="text" required>
+            </div>
+            <div>
+              <label for="email-field">Your email</label>
+              <input id="email-field" name="Email" type="email" required>
+            </div>
+            <div>
+              <label for="type">What are you interested in?</label>
+              <input id="type" name="Interested in" type="text" placeholder="e.g. crochet blanket, embroidered jacket, sourdough bagels" required>
+            </div>
+            <div>
+              <label for="details">Details &amp; timing</label>
+              <textarea id="details" name="Details" placeholder="Include colours, sizes, flavours, and when you’d ideally like it by." required></textarea>
+            </div>
+            <button class="btn btn-primary" type="submit">Open email to me</button>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="footer-inner">
+        <span>© <span id="year"></span> Conner's Crafts &amp; Baking</span>
+        <span>Handmade for friends &amp; family — local pickup only.</span>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
